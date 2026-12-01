@@ -163,11 +163,14 @@ function carica(){
   })
   .catch(function(e){if(fatto)return;fatto=true;clearTimeout(to);try{console.warn('DFF: pagina non disponibile, uso la pagina Google',e)}catch(_){}vecchio()});
 }
+/* riscalda il server Google mentre la famiglia compila: l'invio e la pagina risposte partono senza attesa a freddo */
+function scalda(){try{if(!(AP.get('r')||AP.get('ok')||AP.get('msg')||(AP.get('t')&&AP.get('a'))))setTimeout(function(){fetch(EXEC+'?api=html&pagina=ping',{credentials:'omit'}).catch(function(){})},1500)}catch(e){}}
 if(Q.get('r')||Q.get('nuova')||!lista.length||AP.toString()){carica()}
 else{var el=document.getElementById('elenco');lista.forEach(function(x){var a=document.createElement('a');a.className='req';a.href='/?r='+encodeURIComponent(x.r);a.textContent=x.titolo;var s=document.createElement('small');s.textContent='Vedi le risposte delle sale';a.appendChild(s);el.appendChild(a)});document.getElementById('scegli').style.display='block';app.style.display='none'}
 var t0=Date.now(),splash=document.getElementById('splash');
 function chiudi(){var w=Math.max(0,1600-(Date.now()-t0));setTimeout(function(){splash.classList.add('via')},w)}
 app.addEventListener('load',function(){if(inApp)chiudi()});setTimeout(chiudi,app.style.display!=='none'?26000:1800);
+scalda();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
 var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 var box=document.getElementById('inst'),ok=document.getElementById('ok'),ev=null;
