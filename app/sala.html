@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iscrivi la tua sala – DoveFacciamoFesta</title>
+<meta name="description" content="Sei una parrocchia o un circolo NOI? Iscrivi gratis la sala del patronato: ricevi solo richieste di feste adatte alla tua sala, con una risposta in un clic.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* VOICE festa di paese, allegra ma ordinata · IDEA l'invito di compleanno con festoni e coriandoli
+     PICTURE torta con candeline, palloncini e regalo · COLOUR corallo, giallo sole, verde acqua, rosa su crema
+     TYPE Fredoka per i titoli, Nunito per il testo · LAYOUT festone in alto, hero con disegno, modulo a una colonna */
+  :root{--coral:#F2613F;--coral-d:#C9431F;--sun:#FFC43D;--teal:#1E8C86;--teal-d:#146560;--pink:#FF8FB1;--lilac:#9B8CFF;
+    --ink:#2A2233;--mute:#6B6375;--line:#EDE3D3;--bg:#FFF6E6;--card:#FFFFFF}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;font-family:Nunito,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.55;overflow-x:clip;
+    background-color:var(--bg);
+    background-image:radial-gradient(circle at 12px 14px,rgba(242,97,63,.20) 2.5px,transparent 3px),
+      radial-gradient(circle at 46px 52px,rgba(30,140,134,.18) 2.5px,transparent 3px),
+      radial-gradient(circle at 78px 22px,rgba(255,196,61,.35) 3px,transparent 3.5px),
+      radial-gradient(circle at 30px 84px,rgba(155,140,255,.22) 2.5px,transparent 3px);
+    background-size:96px 96px}
+  .bunting{display:block;width:100%;height:58px}
+  .wrap{max-width:820px;margin:0 auto;padding:0 18px}
+  header{padding:4px 0 4px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .brand svg{width:50px;height:50px;flex:none}
+  .brand b{font-family:Fredoka,Nunito,sans-serif;font-size:27px;font-weight:700;letter-spacing:-.2px}
+  .brand b span{color:var(--coral)}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:center;padding:14px 0 4px}
+  .hero svg.art{width:100%;height:auto;max-height:330px}
+  h1,h2,legend{font-family:Fredoka,Nunito,sans-serif}
+  h1{font-size:clamp(28px,4.4vw,40px);line-height:1.08;margin:10px 0 12px;font-weight:700;text-wrap:balance}
+  .lead{font-size:17px;color:var(--mute);margin:0 0 6px}
+  .badge{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px;transform:rotate(-2deg);box-shadow:0 3px 0 #E0A21A}
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+  .step{position:relative;background:var(--card);border-radius:18px;padding:16px 14px 14px 62px;box-shadow:0 4px 0 var(--line)}
+  .step svg{position:absolute;left:10px;top:10px;width:42px;height:54px}
+  .step p{margin:0;font-size:14.5px;font-weight:600}
+  form{position:relative;background:var(--card);border-radius:26px;padding:26px 22px 22px;margin:26px 0;box-shadow:0 6px 0 var(--line),0 18px 40px rgba(80,50,20,.08);overflow:hidden}
+  form::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;
+    background:repeating-linear-gradient(90deg,var(--coral) 0 28px,var(--sun) 28px 56px,var(--teal) 56px 84px,var(--pink) 84px 112px,var(--lilac) 112px 140px)}
+  fieldset{border:0;padding:0;margin:0 0 24px}
+  legend{font-weight:700;font-size:21px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  legend::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c,var(--coral));box-shadow:5px -5px 0 -2px var(--sun)}
+  fieldset:nth-of-type(2){--c:var(--teal)}fieldset:nth-of-type(3){--c:var(--pink)}fieldset:nth-of-type(4){--c:var(--lilac)}fieldset:nth-of-type(5){--c:var(--sun)}
+  .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+  .hint{font-weight:400;color:var(--mute);font-size:13.5px}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(30,140,134,.15)}
+  textarea{min-height:80px;resize:vertical}
+  .svc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .svc:last-child{border-bottom:0}
+  .svc>span:first-child{font-weight:700}
+  .seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .seg input{position:absolute;opacity:0;width:1px;height:1px}
+  .seg label{margin:0;padding:8px 11px;font-size:13px;font-weight:700;cursor:pointer;color:var(--mute);border-left:1px solid var(--line)}
+  .seg label:first-of-type{border-left:0}
+  .seg input:checked+label{background:var(--teal);color:#fff}
+  .seg input.must:checked+label{background:var(--coral)}
+  .seg input:focus-visible+label{outline:3px solid var(--sun);outline-offset:-3px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px}
+  .check input{width:auto;margin-top:4px;accent-color:var(--teal)}
+  button{width:100%;font:inherit;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:19px;padding:15px;border:0;border-radius:16px;background:var(--coral);color:#fff;cursor:pointer;box-shadow:0 5px 0 var(--coral-d);transition:transform .08s}
+  button:hover{background:#F46F50}
+  button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--coral-d)}
+  .cal{border:2px solid var(--line);border-radius:18px;background:#FFFDF8;padding:14px;width:100%}
+  .cal button,.chip button{box-shadow:none;font-family:Nunito,sans-serif}
+  .cal button:active,.chip button:active{transform:none}
+  .calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .calhead b{text-transform:capitalize;font-size:16px}
+  .cal button.nav{width:40px;height:40px;padding:0;border-radius:10px;background:#F4F1EA;color:var(--ink);font-size:22px;font-weight:700}
+  .cal button.nav:hover{background:#ECE7DD}
+  .cal button.nav[disabled]{opacity:.3}
+  .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .dow span{text-align:center;font-size:12px;font-weight:700;color:var(--mute);padding:2px 0}
+  .grid .d{width:100%;height:46px;padding:0;border-radius:10px;background:#fff;border:1px solid #F1EEE8;color:var(--ink);font-size:15px;font-weight:600}
+  .grid .d.we{background:#FFF6E3}
+  .grid .d:hover{background:#E8F4F3}
+  .grid .d[disabled]{color:#C9C4BA;background:transparent;border-color:transparent;cursor:default}
+  .grid .d.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .grid .d.pref{background:var(--coral);border-color:var(--coral)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:#E8F4F3;border-radius:99px;padding:5px 6px 5px 12px;font-size:14px;font-weight:600}
+  .chip.pref{background:#FDE5DE}
+  .chip button{width:28px;height:28px;padding:0;border-radius:50%;background:transparent;color:var(--ink);font-size:15px;font-weight:700}
+  .chip button:hover{background:rgba(0,0,0,.07)}
+  button[disabled]{opacity:.6;cursor:wait}
+  .fe{color:#B3261E;font-size:13px;font-weight:700;margin:4px 0 0}
+  .fe button{width:auto;display:inline;padding:0 0 0 4px;background:none;box-shadow:none;color:var(--teal);font:inherit;text-decoration:underline}
+  .fe button:active{transform:none}
+  input.bad,select.bad{border-color:#D9443A;background:#FFF5F4}
+  input.good{border-color:#7CC6A8}
+  .avviso{background:#FFF3D6;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;margin:10px 0 0}
+  .orario{display:flex;align-items:center;gap:8px}.orario span{font-size:14px;color:var(--mute);font-weight:700}
+  .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+  .check a,.seo a,footer a{color:var(--teal);font-weight:700}
+  .privacy{display:none;background:var(--card);border-radius:26px;padding:24px 22px;margin:26px 0;box-shadow:0 6px 0 var(--line);font-size:15px}
+  .privacy:target{display:block}
+  .privacy h2{margin-top:0}.privacy h3{font-family:Fredoka,Nunito,sans-serif;font-size:17px;margin:16px 0 4px}
+  .err{color:#B3261E;font-size:14px;margin:8px 0 0;min-height:1em}
+  .ok{display:none;background:var(--card);border-radius:26px;padding:28px 22px;margin:26px 0;text-align:center;box-shadow:0 6px 0 var(--line)}
+  .ok svg{width:120px;height:auto}
+  .ok h2{margin:6px 0}
+  .seo{color:var(--mute);font-size:14px;margin:26px 0 40px}
+  .seo h2{font-size:18px;color:var(--ink);margin:18px 0 4px}
+  footer{border-top:2px dashed var(--line);padding:16px 0 30px;color:var(--mute);font-size:13px}
+    .flame{transform-origin:160px 118px;animation:fl 1.6s ease-in-out infinite alternate}
+  @keyframes fl{to{transform:scale(1.04,.94)}}
+  @media (prefers-reduced-motion:reduce){.flame{animation:none}}
+  @media (max-width:640px){.hero{grid-template-columns:1fr}.hero svg.art{max-height:230px;order:-1}.row,.steps{grid-template-columns:1fr}.svc{grid-template-columns:1fr}.bunting{height:40px}}
+  .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+  .checks label{display:flex;gap:8px;align-items:center;font-weight:600;margin:4px 0}
+  .checks input{width:auto;accent-color:var(--teal)}
+  .giorni{display:flex;flex-wrap:wrap;gap:6px}
+  .giorni label{margin:0}.giorni input{position:absolute;opacity:0;width:1px;height:1px}
+  .giorni span{display:inline-block;padding:8px 12px;border:2px solid var(--line);border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;background:#fff}
+  .giorni input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+  .giorni input:focus-visible+span{outline:3px solid var(--sun)}
+  @media (max-width:640px){.checks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg class="bunting" viewBox="0 0 1200 58" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 6 Q300 30 600 6 T1200 6" stroke="#7A6E86" stroke-width="2" fill="none"/>
+  <g><path d="M6 6.5L34 8.6L20 37.5z" fill="#F2613F"/><path d="M50 9.7L78 11.4L64 40.5z" fill="#FFC43D"/><path d="M94 12.3L122 13.8L108 43.1z" fill="#1E8C86"/><path d="M138 14.5L166 15.6L152 45.1z" fill="#FF8FB1"/><path d="M182 16.1L210 16.9L196 46.5z" fill="#9B8CFF"/><path d="M226 17.3L254 17.7L240 47.5z" fill="#F2613F"/><path d="M270 17.9L298 18.0L284 47.9z" fill="#FFC43D"/><path d="M314 18.0L342 17.8L328 47.9z" fill="#1E8C86"/><path d="M358 17.6L386 17.0L372 47.3z" fill="#FF8FB1"/><path d="M402 16.6L430 15.7L416 46.2z" fill="#9B8CFF"/><path d="M446 15.2L474 14.0L460 44.6z" fill="#F2613F"/><path d="M490 13.2L518 11.7L504 42.4z" fill="#FFC43D"/><path d="M534 10.7L562 8.8L548 39.8z" fill="#1E8C86"/><path d="M578 7.7L606 5.5L592 36.6z" fill="#FF8FB1"/><path d="M622 4.3L650 2.3L636 33.3z" fill="#9B8CFF"/><path d="M666 1.3L694 -0.3L680 30.5z" fill="#F2613F"/><path d="M710 -1.2L738 -2.5L724 28.2z" fill="#FFC43D"/><path d="M754 -3.2L782 -4.1L768 26.3z" fill="#1E8C86"/><path d="M798 -4.6L826 -5.3L812 25.1z" fill="#FF8FB1"/><path d="M842 -5.6L870 -5.9L856 24.3z" fill="#9B8CFF"/><path d="M886 -6.0L914 -6.0L900 24.0z" fill="#F2613F"/><path d="M930 -5.9L958 -5.6L944 24.3z" fill="#FFC43D"/><path d="M974 -5.3L1002 -4.6L988 25.1z" fill="#1E8C86"/><path d="M1018 -4.1L1046 -3.2L1032 26.3z" fill="#FF8FB1"/><path d="M1062 -2.5L1090 -1.2L1076 28.2z" fill="#9B8CFF"/><path d="M1106 -0.3L1134 1.3L1120 30.5z" fill="#F2613F"/><path d="M1150 2.3L1178 4.3L1164 33.3z" fill="#FFC43D"/></g>
+</svg>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#" aria-label="DoveFacciamoFesta">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 2C14.6 2 7 9.4 7 18.6 7 31 24 46 24 46s17-15 17-27.4C41 9.4 33.4 2 24 2z" fill="#F2613F"/>
+        <ellipse cx="24" cy="17" rx="7.2" ry="8.4" fill="#FFFBF4"/>
+        <path d="M22.4 25.2h3.2l-1.6 2.4z" fill="#FFFBF4"/>
+        <path d="M24 27.6c-1.6 2.2 1.6 3.4 0 5.6" stroke="#FFFBF4" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <circle cx="21.6" cy="14.6" r="1.8" fill="#FFC43D"/>
+        <circle cx="35.5" cy="8.5" r="1.6" fill="#FFC43D"/><circle cx="12" cy="9" r="1.3" fill="#1E7F7A"/>
+      </svg>
+      <b>DoveFacciamo<span>Festa</span></b>
+    </a>
+  </header>
+
+  <section class="hero" style="grid-template-columns:1fr">
+    <div>
+      <span class="badge">Per parrocchie e circoli NOI</span>
+      <h1>Iscrivi la sala del tuo patronato</h1>
+      <p class="lead">Ogni settimana tante famiglie cercano una saletta per compleanni, comunioni e feste. Iscrivendo la sala ricevi <b>solo le richieste adatte</b> (capienza, giorni, servizi) e rispondi con un clic: <b>"libera"</b> o <b>"occupata"</b>. È gratuito e puoi cancellarti quando vuoi.</p>
+    </div>
+  </section>
+
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>La parrocchia</legend>
+      <div class="row">
+        <div><label for="parrocchia">Parrocchia o circolo</label><input id="parrocchia" required placeholder="Es. Parrocchia di Calcroci / Circolo NOI Prozzolo"></div>
+        <div><label for="paese">Paese</label><input id="paese" list="comuni" required placeholder="Es. Camponogara"><datalist id="comuni"><option value="Abano Terme"><option value="Agna"><option value="Albignasego"><option value="Anguillara Veneta"><option value="Arquà Petrarca"><option value="Arre"><option value="Arsiè"><option value="Arzergrande"><option value="Asiago"><option value="Bagnoli di Sopra"><option value="Baone"><option value="Barbona"><option value="Bassano del Grappa"><option value="Battaglia Terme"><option value="Boara Pisani"><option value="Borgo Veneto"><option value="Borgoricco"><option value="Borso del Grappa"><option value="Bovolenta"><option value="Brugine"><option value="Cadoneghe"><option value="Caltrano"><option value="Calvene"><option value="Campagna Lupia"><option value="Campo San Martino"><option value="Campodarsego"><option value="Campolongo Maggiore"><option value="Camponogara"><option value="Camposampiero"><option value="Candiana"><option value="Carrè"><option value="Cartura"><option value="Casale di Scodosia"><option value="Casalserugo"><option value="Cassola"><option value="Castelbaldo"><option value="Cervarese Santa Croce"><option value="Chioggia"><option value="Chiuppano"><option value="Cinto Euganeo"><option value="Cittadella"><option value="Codevigo"><option value="Cogollo del Cengio"><option value="Cona"><option value="Conselve"><option value="Correzzola"><option value="Curtarolo"><option value="Dolo"><option value="Due Carrare"><option value="Enego"><option value="Este"><option value="Fara Vicentino"><option value="Fiesso d'Artico"><option value="Fonzaso"><option value="Fossò"><option value="Foza"><option value="Gallio"><option value="Galzignano Terme"><option value="Granze"><option value="Grisignano di Zocco"><option value="Lastebasse"><option value="Legnaro"><option value="Limena"><option value="Lozzo Atestino"><option value="Lugo di Vicenza"><option value="Lusiana Conco"><option value="Marghera"><option value="Marostica"><option value="Martellago"><option value="Maserà di Padova"><option value="Masi"><option value="Megliadino San Vitale"><option value="Merlara"><option value="Mestre"><option value="Mestrino"><option value="Mira"><option value="Mirano"><option value="Monselice"><option value="Montagnana"><option value="Montegalda"><option value="Montegaldella"><option value="Montegrotto Terme"><option value="Noale"><option value="Noventa Padovana"><option value="Ospedaletto Euganeo"><option value="Padova"><option value="Pernumia"><option value="Piacenza d'Adige"><option value="Pianiga"><option value="Pieve del Grappa"><option value="Piove di Sacco"><option value="Piovene Rocchette"><option value="Polverara"><option value="Ponso"><option value="Ponte San Nicolò"><option value="Pontelongo"><option value="Pove del Grappa"><option value="Pozzonovo"><option value="Roana"><option value="Romano d'Ezzelino"><option value="Rossano Veneto"><option value="Rotzo"><option value="Rovolon"><option value="Rubano"><option value="Saccolongo"><option value="Salcedo"><option value="Salzano"><option value="San Giorgio delle Pertiche"><option value="San Giorgio in Bosco"><option value="San Pietro Viminario"><option value="San Zenone degli Ezzelini"><option value="Sant'Angelo di Piove di Sacco"><option value="Sant'Elena"><option value="Sant'Urbano"><option value="Santa Caterina d'Este"><option value="Santa Giustina in Colle"><option value="Santa Maria di Sala"><option value="Saonara"><option value="Scorzè"><option value="Segusino"><option value="Selvazzano Dentro"><option value="Setteville"><option value="Solagna"><option value="Solesino"><option value="Spinea"><option value="Stanghella"><option value="Stra"><option value="Teolo"><option value="Terrassa Padovana"><option value="Thiene"><option value="Tombolo"><option value="Torreglia"><option value="Tribano"><option value="Urbana"><option value="Valbrenta"><option value="Valdastico"><option value="Valdobbiadene"><option value="Veggiano"><option value="Venezia"><option value="Vescovana"><option value="Vigodarzere"><option value="Vigonovo"><option value="Vigonza"><option value="Villa Estense"><option value="Villa del Conte"><option value="Villafranca Padovana"><option value="Villanova di Camposampiero"><option value="Vo'"><option value="Zanè"><option value="Zugliano"><option value="Alano di Piave (Setteville)"><option value="Altichiero (Padova)"><option value="Arcella (Padova)"><option value="Arino (Dolo)"><option value="Arlesega (Mestrino)"><option value="Arsego (San Giorgio delle Pertiche)"><option value="Arten (Fonzaso)"><option value="Arteselle (Solesino)"><option value="Arzercavalli (Terrassa Padovana)"><option value="Arzerello (Piove di Sacco)"><option value="Ballò (Mirano)"><option value="Barbano (Grisignano di Zocco)"><option value="Bassanello (Padova)"><option value="Bastia (Rovolon)"><option value="Beolo (Conselve)"><option value="Bertipaglia (Maserà di Padova)"><option value="Bigolino (Valdobbiadene)"><option value="Boccon (Vo')"><option value="Bojon (Campolongo Maggiore)"><option value="Borbiago (Mira)"><option value="Borgo San Marco (Montagnana)"><option value="Borgo San Zeno (Montagnana)"><option value="Borgoforte (Anguillara Veneta)"><option value="Bosco (Rubano)"><option value="Bragni (Cadoneghe)"><option value="Brenta d'Abbà (Correzzola)"><option value="Bresega (Ponso)"><option value="Bresseo (Teolo)"><option value="Briana (Noale)"><option value="Bronzola (Campodarsego)"><option value="Brusadure (Bovolenta)"><option value="Brusegana (Padova)"><option value="Busa (Vigonza)"><option value="Busiago (Campo San Martino)"><option value="Ca' Oddo (Monselice)"><option value="Ca' Onorai (Cittadella)"><option value="Ca' Sabbioni (Venezia)"><option value="Cagnola (Cartura)"><option value="Calaone (Baone)"><option value="Calcroci (Camponogara)"><option value="Caltana (Santa Maria di Sala)"><option value="Cambroso (Codevigo)"><option value="Camin (Padova)"><option value="Campagnola (Brugine)"><option value="Campese (Bassano del Grappa)"><option value="Campo di Alano (Setteville)"><option value="Campocroce (Mirano)"><option value="Campolongo sul Brenta (Valbrenta)"><option value="Camporovere (Roana)"><option value="Campoverardo (Camponogara)"><option value="Canove (Roana)"><option value="Cantarana (Cona)"><option value="Caorera (Setteville)"><option value="Cappelletta (Noale)"><option value="Carbonara (Rovolon)"><option value="Carceri (Santa Caterina d'Este)"><option value="Carpanedo (Albignasego)"><option value="Carpanè (Valbrenta)"><option value="Carrara San Giorgio (Due Carrare)"><option value="Carrara Santo Stefano (Due Carrare)"><option value="Caselle (Selvazzano Dentro)"><option value="Caselle de' Ruffi (Santa Maria di Sala)"><option value="Castelnuovo (Teolo)"><option value="Cavino (San Giorgio delle Pertiche)"><option value="Cazzago (Pianiga)"><option value="Celeseo (Sant'Angelo di Piove di Sacco)"><option value="Centrale (Zugliano)"><option value="Cesuna (Roana)"><option value="Chiesanuova (Padova)"><option value="Cismon del Grappa (Valbrenta)"><option value="Civè (Correzzola)"><option value="Codiverno (Vigonza)"><option value="Conca (Thiene)"><option value="Concadalbero (Correzzola)"><option value="Conche (Codevigo)"><option value="Conco (Lusiana Conco)"><option value="Cornegliana (Due Carrare)"><option value="Corte (Piove di Sacco)"><option value="Cortelà (Vo')"><option value="Costa (Valbrenta)"><option value="Covalo (Lusiana Conco)"><option value="Crea (Spinea)"><option value="Creola (Saccolongo)"><option value="Crosara (Marostica)"><option value="Deserto (Este)"><option value="Dossi (Borgo Veneto)"><option value="Faedo (Cinto Euganeo)"><option value="Fastro (Arsiè)"><option value="Fellette (Romano d'Ezzelino)"><option value="Fener (Setteville)"><option value="Feriole (Teolo)"><option value="Ferri (Albignasego)"><option value="Fiumicello (Campodarsego)"><option value="Fontanafredda (Cinto Euganeo)"><option value="Fontanelle (Lusiana Conco)"><option value="Forcellini (Padova)"><option value="Fornase (Spinea)"><option value="Fossaragna (Bovolenta)"><option value="Fosse (Enego)"><option value="Fossona (Cervarese Santa Croce)"><option value="Frapiero (Agna)"><option value="Frassine (Montagnana)"><option value="Fratte (Santa Giustina in Colle)"><option value="Galta (Vigonovo)"><option value="Gambarare (Mira)"><option value="Ghizzole (Montegaldella)"><option value="Giarre (Abano Terme)"><option value="Gorgo (Cartura)"><option value="Granze (Padova)"><option value="Grumello (Piovene Rocchette)"><option value="Grumolo Pedemonte (Zugliano)"><option value="Guia (Valdobbiadene)"><option value="Guizza (Padova)"><option value="Laghi (Cittadella)"><option value="Laverda (Lusiana Conco)"><option value="Liedolo (San Zenone degli Ezzelini)"><option value="Liettoli (Campolongo Maggiore)"><option value="Lion (Albignasego)"><option value="Lissaro (Mestrino)"><option value="Lova (Campagna Lupia)"><option value="Lughetto (Campagna Lupia)"><option value="Lusiana (Lusiana Conco)"><option value="Luvigliano (Torreglia)"><option value="Madonna Pellegrina (Padova)"><option value="Maerne (Martellago)"><option value="Malcontenta (Venezia)"><option value="Mandria (Padova)"><option value="Mandriola (Albignasego)"><option value="Marano Veneziano (Mira)"><option value="Marendole (Monselice)"><option value="Marsango (Campo San Martino)"><option value="Meggiaro (Este)"><option value="Megliadino San Fidenzio (Borgo Veneto)"><option value="Mejaniga (Cadoneghe)"><option value="Mellame (Arsiè)"><option value="Mellaredo (Pianiga)"><option value="Mezzaselva (Roana)"><option value="Mezzavia (Montegrotto Terme)"><option value="Minotte (Merlara)"><option value="Mira Porte (Mira)"><option value="Mira Taglio (Mira)"><option value="Mocenighe (Piacenza d'Adige)"><option value="Moniego (Noale)"><option value="Monsole (Cona)"><option value="Montemerlo (Cervarese Santa Croce)"><option value="Monteortone (Abano Terme)"><option value="Montericco (Monselice)"><option value="Monterosso (Abano Terme)"><option value="Monticelli (Monselice)"><option value="Montà (Padova)"><option value="Mortisa (Lugo di Vicenza)"><option value="Mortise (Padova)"><option value="Mosson (Cogollo del Cengio)"><option value="Motta (Este)"><option value="Murelle (Villanova di Camposampiero)"><option value="Noventana (Noventa Padovana)"><option value="Oliero (Valbrenta)"><option value="Olmo (Bagnoli di Sopra)"><option value="Olmo (Martellago)"><option value="Onara (Tombolo)"><option value="Orgnano (Spinea)"><option value="Oriago (Mira)"><option value="Padovanelle (Padova)"><option value="Paluello (Stra)"><option value="Palù (Conselve)"><option value="Pedescala (Valdastico)"><option value="Pegolotte (Cona)"><option value="Peraga (Vigonza)"><option value="Perarolo (Vigonza)"><option value="Perlena (Fara Vicentino)"><option value="Pilastro (Este)"><option value="Pionca (Vigonza)"><option value="Piovega (Piove di Sacco)"><option value="Ponte di Brenta (Padova)"><option value="Pontecasale (Candiana)"><option value="Pontevigodarzere (Padova)"><option value="Pozzetto (Cittadella)"><option value="Pradipaldo (Marostica)"><option value="Praglia (Teolo)"><option value="Prejon (Bagnoli di Sopra)"><option value="Premaore (Camponogara)"><option value="Primolano (Valbrenta)"><option value="Prozzolo (Camponogara)"><option value="Prà d'Este (Este)"><option value="Prà di Botte (Borgo Veneto)"><option value="Quero (Setteville)"><option value="Reschigliano (Campodarsego)"><option value="Rio (Ponte San Nicolò)"><option value="Rivadolmo (Baone)"><option value="Rivai (Arsiè)"><option value="Rivale (Pianiga)"><option value="Robegano (Salzano)"><option value="Rocca (Arsiè)"><option value="Rocchette (Piovene Rocchette)"><option value="Roncaglia (Ponte San Nicolò)"><option value="Roncajette (Ponte San Nicolò)"><option value="Ronchi (Casalserugo)"><option value="Roncon (Albignasego)"><option value="Rosara (Codevigo)"><option value="Rozzampia (Thiene)"><option value="Rubbio (Bassano del Grappa)"><option value="Salboro (Padova)"><option value="Saletto (Borgo Veneto)"><option value="Saletto (Vigodarzere)"><option value="Sambruson (Dolo)"><option value="San Bortolo (Monselice)"><option value="San Cosma (Monselice)"><option value="San Domenico (Selvazzano Dentro)"><option value="San Donato (Cittadella)"><option value="San Giacomo (Albignasego)"><option value="San Giovanni (Valdobbiadene)"><option value="San Lazzaro (Padova)"><option value="San Lorenzo (Bovolenta)"><option value="San Luca (Tribano)"><option value="San Michele delle Badesse (Borgoricco)"><option value="San Nazario (Valbrenta)"><option value="San Pietro Valdastico (Valdastico)"><option value="San Pietro di Barbozza (Valdobbiadene)"><option value="San Pietro di Stra (Stra)"><option value="San Siro (Bagnoli di Sopra)"><option value="San Vito (Arsiè)"><option value="San Vito (Valdobbiadene)"><option value="San Vito (Vigonza)"><option value="Sandon (Fossò)"><option value="Sant'Agostino (Albignasego)"><option value="Sant'Andrea (Campodarsego)"><option value="Sant'Angelo (Santa Maria di Sala)"><option value="Sant'Anna (Piove di Sacco)"><option value="Sant'Eufemia (Borgoricco)"><option value="Sant'Eulalia (Borso del Grappa)"><option value="Santa Caterina (Lusiana Conco)"><option value="Santa Croce (Ospedaletto Euganeo)"><option value="Santa Margherita (Codevigo)"><option value="Santa Margherita d'Adige (Borgo Veneto)"><option value="Santa Maria (Cittadella)"><option value="Santa Maria di Veggiano (Veggiano)"><option value="Santa Rita (Padova)"><option value="Santo (Thiene)"><option value="Sarmeola (Rubano)"><option value="Sasso (Asiago)"><option value="Scaltenigo (Mirano)"><option value="Schiavonia (Este)"><option value="Schievenin (Setteville)"><option value="Semonzo (Borso del Grappa)"><option value="Stigliano (Santa Maria di Sala)"><option value="Stoccareddo (Gallio)"><option value="Stoner (Enego)"><option value="Stroppare (Pozzonovo)"><option value="Taggì di Sopra (Villafranca Padovana)"><option value="Taggì di Sotto (Villafranca Padovana)"><option value="Taglie (Borgo Veneto)"><option value="Tavo (Vigodarzere)"><option value="Tencarola (Selvazzano Dentro)"><option value="Terradura (Due Carrare)"><option value="Terraglione (Vigodarzere)"><option value="Terranegra (Padova)"><option value="Terranova (Pontelongo)"><option value="Tognana (Piove di Sacco)"><option value="Tombelle (Vigonovo)"><option value="Torre (Padova)"><option value="Trambacche (Veggiano)"><option value="Tramonte (Teolo)"><option value="Treponti (Teolo)"><option value="Treschè Conca (Roana)"><option value="Tresto (Ospedaletto Euganeo)"><option value="Turri (Montegrotto Terme)"><option value="Valbona (Lozzo Atestino)"><option value="Valle San Floriano (Marostica)"><option value="Valle San Giorgio (Baone)"><option value="Valli (Chioggia)"><option value="Valli (Piacenza d'Adige)"><option value="Vallonga (Arzergrande)"><option value="Valnogaredo (Cinto Euganeo)"><option value="Valsanzibio (Galzignano Terme)"><option value="Valstagna (Valbrenta)"><option value="Vanzo (San Pietro Viminario)"><option value="Vas (Setteville)"><option value="Veternigo (Santa Maria di Sala)"><option value="Vetrego (Mirano)"><option value="Vighizzolo (Santa Caterina d'Este)"><option value="Vigorovea (Sant'Angelo di Piove di Sacco)"><option value="Villa (Teolo)"><option value="Villa del Bosco (Correzzola)"><option value="Villaguattera (Rubano)"><option value="Villatora (Saonara)"><option value="Voltabarozzo (Padova)"><option value="Voltabrusegana (Padova)"><option value="Vò Vecchio (Vo')"><option value="Zianigo (Mirano)"><option value="Zovon (Vo')"><option value="Isola dell'Abbà (Polverara)"><option value="Sant'Anna Morosina (San Giorgio in Bosco)"><option value="Ronchi di Campanile (Villafranca Padovana)"><option value="Santa Maria di Non (Curtarolo)"><option value="Santa Maria d'Adige (Vescovana)"><option value="Crespano del Grappa (Pieve del Grappa)"><option value="San Marco (Camposampiero)"><option value="San Salvaro (Urbana)"><option value="Ca' Bianca (Boara Pisani)"></datalist></div>
+      </div>
+      <label for="indirizzo">Indirizzo della sala</label><input id="indirizzo" required placeholder="Es. Piazza don Teodoro Burattin 3">
+    </fieldset>
+
+    <fieldset>
+      <legend>La sala</legend>
+      <div class="row">
+        <div><label for="sala">Nome della sala</label><input id="sala" required placeholder="Es. Salone del patronato"></div>
+        <div><label for="capienza">Quante persone al massimo?</label><input type="number" id="capienza" min="5" max="500" inputmode="numeric" required placeholder="Es. 50"></div>
+      </div>
+      <label>Cosa c'è nella sala</label>
+      <div class="checks" id="servizi"></div>
+      <div class="row">
+        <div>
+          <label for="contributo">Contributo richiesto</label>
+          <select id="contributo" required>
+            <option value="">Scegli…</option><option>Gratuito</option><option>Offerta libera</option><option>Fino a 30 €</option><option>30-50 €</option><option>50-80 €</option><option>80-100 €</option><option>Oltre 100 €</option>
+          </select>
+        </div>
+        <div>
+          <label for="anticipo">Con quanto anticipo va chiesta?</label>
+          <select id="anticipo"><option value="3">Almeno 3 giorni</option><option value="7" selected>Almeno 7 giorni</option><option value="14">Almeno 14 giorni</option><option value="30">Almeno un mese</option></select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Quando si può usare per le feste</legend>
+      <label>Giorni</label>
+      <div class="giorni" id="giorni"></div>
+      <label>Momenti della giornata</label>
+      <div class="giorni" id="fasce"></div>
+      <label>Tipi di festa che accettate</label>
+      <div class="checks" id="tipi"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Chi riceve le richieste</legend>
+      <div class="row">
+        <div><label for="nome">Nome e cognome del referente</label><input id="nome" required autocomplete="name" placeholder="Es. Natalia Bianchi"></div>
+        <div><label for="tel">Telefono da dare alle famiglie</label><input type="tel" id="tel" required inputmode="tel" placeholder="Es. 320 095 9820"></div>
+      </div>
+      <label for="mail">Email dove ricevere le richieste</label><input type="email" id="mail" required inputmode="email" placeholder="Es. patronato.calcroci@gmail.com">
+      <label for="link">Avete già un modulo o calendario online? <span class="hint">(facoltativo)</span></label><input id="link" inputmode="url" placeholder="Es. www.parrocchia.it/prenota-sale">
+      <label for="note">Regole o note per le famiglie <span class="hint">(facoltative)</span></label><textarea id="note" placeholder="Es. pulizie a carico di chi usa la sala; niente musica dopo le 22"></textarea>
+      <div class="hp" aria-hidden="true"><label for="sito">Non compilare questo campo</label><input id="sito" tabindex="-1" autocomplete="off"></div>
+      <label class="check"><input type="checkbox" id="ok1" required> <span>Sono autorizzato dalla parrocchia o dal circolo a iscrivere la sala.</span></label>
+      <label class="check"><input type="checkbox" id="ok2" required> <span>Ho letto l'<a href="#privacy">informativa privacy</a>: i contatti del referente saranno mandati alle famiglie solo quando la sala risulta libera.</span></label>
+    </fieldset>
+
+    <button id="invia" type="submit">Iscrivi la sala</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <div class="ok" id="ok">
+    <h2>Sala iscritta, grazie!</h2>
+    <p>Da ora riceverai solo le richieste adatte alla vostra sala. In ogni mail trovi i pulsanti <b>Libera</b> e <b>Occupata</b>, e il link per cancellarti.</p>
+  </div>
+
+  <section class="privacy" id="privacy">
+    <h2>Informativa privacy per le parrocchie</h2>
+    <p>Titolare del trattamento è <b>Mirco Canova</b>, che gestisce il servizio DoveFacciamoFesta. Contatto: <b class="mailportale">dovefacciamofesta@gmail.com</b>.</p>
+    <p>Usiamo i dati della sala e del referente solo per inoltrarvi le richieste di disponibilità adatte e, quando segnalate una sala libera, per dare alla famiglia nome, telefono ed email del referente. Base giuridica: la vostra richiesta di iscrizione e il consenso (art. 6.1.a e 6.1.b GDPR). I dati restano finché la sala è iscritta: potete cancellarvi in ogni momento dal link presente in ogni mail o scrivendo al contatto sopra. Usiamo strumenti di Google che trattano i dati per nostro conto. Potete esercitare i diritti di accesso, rettifica, cancellazione, limitazione, opposizione e portabilità, e presentare reclamo al Garante privacy (garanteprivacy.it).</p>
+    <p><a href="#f">Torna al modulo</a></p>
+  </section>
+
+  <footer>DoveFacciamoFesta · servizio gratuito · <a href="#privacy">Informativa privacy</a> · <a id="linkhome" href="index.html" target="_top">Torna alla pagina per le famiglie</a></footer>
+</div>
+<script>
+{
+  var CONF={mail:'dovefacciamofesta@gmail.com', url:'https://script.google.com/macros/s/AKfycbxrsNihzvoDlmQBks8nKTf6HcayAcY1H4tNLJGg5MM5te8JJZy7gzOGzGnxMFEihwW6/exec'};
+  if(CONF.mail.indexOf('<'+'?')===0) CONF={mail:'',url:''};
+  if(CONF.mail) [].forEach.call(document.querySelectorAll('.mailportale'),function(e){e.textContent=CONF.mail;});
+  if(CONF.url) document.getElementById('linkhome').href=CONF.url;
+
+  // informativa privacy: si apre e si chiude senza cambiare pagina (funziona anche dentro Google Sites)
+  [].forEach.call(document.querySelectorAll('a[href="#privacy"],a[href="#f"]'),function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); var p=document.getElementById('privacy');
+      if(a.getAttribute('href')==='#privacy'){p.style.display='block';p.scrollIntoView({behavior:'smooth'});}
+      else{p.style.display='none';document.getElementById('f').scrollIntoView({behavior:'smooth'});} });
+  });
+  if(location.hash==='#privacy') document.getElementById('privacy').style.display='block';
+  var SERVIZI=["Cucina","Frigorifero","Spazio esterno / giardino","Impianto audio","Proiettore o TV","Riscaldamento","Aria condizionata","Accesso per disabili"];
+  var GIORNI=["Lun","Mar","Mer","Gio","Ven","Sab","Dom"], FASCE=["Mattina","Pranzo","Pomeriggio","Sera"];
+  var TIPI=["Compleanno bambini (fino a 10 anni)","Compleanno ragazzi (11-17 anni)","Compleanno 18 anni / adulti","Prima comunione","Cresima","Battesimo","Laurea","Anniversario","Rinfresco / festa di famiglia","Altro"];
+  var chk=function(id,arr,cls,all){document.getElementById(id).innerHTML=arr.map(function(x,i){return '<label><input type="checkbox" value="'+x+'"'+(all?' checked':'')+'>'+(cls?'<span>'+x+'</span>':x)+'</label>';}).join('');};
+  chk('servizi',SERVIZI,false,false); chk('giorni',GIORNI,true,false); chk('fasce',FASCE,true,false); chk('tipi',TIPI,false,true);
+  var val=function(id){return [].slice.call(document.querySelectorAll('#'+id+' input:checked')).map(function(i){return i.value;});};
+  var f=document.getElementById('f'), err=document.getElementById('err'), btn=document.getElementById('invia');
+  var clean=function(v){return v.replace(/[\s.\-\/()]/g,'').replace(/^(\+39|0039)/,'');};
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); err.textContent='';
+    var vuoti=[].slice.call(f.querySelectorAll('[required]')).filter(function(el){return el.type==='checkbox'?!el.checked:!el.value.trim();});
+    if(vuoti.length){err.textContent='Completa i campi obbligatori e le due conferme in fondo.'; vuoti[0].focus(); return;}
+    var t=clean(f.querySelector('#tel').value);
+    if(!/^3\d{8,9}$/.test(t)&&!/^0\d{5,10}$/.test(t)){err.textContent='Telefono non valido: cellulare con 10 cifre che inizia con 3, oppure fisso che inizia con 0.'; f.querySelector('#tel').focus(); return;}
+    if(!/^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/i.test(f.querySelector('#mail').value.trim())){err.textContent='Controlla l\'email.'; f.querySelector('#mail').focus(); return;}
+    if(!val('giorni').length||!val('fasce').length){err.textContent='Scegli almeno un giorno e un momento della giornata.'; return;}
+    if(!val('tipi').length){err.textContent='Scegli almeno un tipo di festa.'; return;}
+    var g=function(id){return f.querySelector('#'+id).value.trim();};
+    var d={parrocchia:g('parrocchia'),paese:g('paese'),indirizzo:g('indirizzo'),sala:g('sala'),capienza:g('capienza'),servizi:val('servizi').join(', '),
+      contributo:g('contributo'),anticipo:g('anticipo'),giorni:val('giorni').join(', '),fasce:val('fasce').join(', '),tipi:val('tipi').join(', '),
+      nome:g('nome'),tel:g('tel'),mail:g('mail').toLowerCase(),link:g('link'),note:g('note'),sito:g('sito')};
+    btn.disabled=true; btn.textContent='Invio in corso…';
+    var fatto=function(){f.style.display='none';document.getElementById('ok').style.display='block';window.scrollTo(0,0);};
+    var errore=function(e){btn.disabled=false;btn.textContent='Iscrivi la sala';err.textContent=(e&&e.message)||'Invio non riuscito, riprova tra poco.';};
+    if(window.google&&google.script&&google.script.run){google.script.run.withSuccessHandler(fatto).withFailureHandler(errore).salvaSala(d);}
+    else{setTimeout(fatto,500);}
+  });
+}
+</script>
+</body>
+</html>

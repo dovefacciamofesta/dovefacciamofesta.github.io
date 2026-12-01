@@ -141,27 +141,32 @@ function ponte(C){
   },true);
 }
 function vecchio(){if(inApp&&app.src)return;inApp=true;app.removeAttribute('srcdoc');var q=AP.toString();app.src=EXEC+(q?'?'+q:'')}
+function mostra(html){
+  var cfg=JSON.stringify({exec:EXEC,home:location.origin+location.pathname,params:DP}).replace(/</g,'\\u003c');
+  var tag='<script>('+ponte.toString()+')('+cfg+');<\/script>',h=String(html),m=h.match(/<head[^>]*>/i);
+  h=m?h.slice(0,m.index+m[0].length)+tag+h.slice(m.index+m[0].length):tag+h;
+  inApp=true;app.srcdoc=h;
+}
 function carica(){
   inApp=false;var fatto=false,ctl=window.AbortController?new AbortController():null;
-  var to=setTimeout(function(){if(fatto)return;fatto=true;if(ctl)ctl.abort();vecchio()},15000);
   var q=AP.toString();
-  fetch(EXEC+'?api=html'+(q?'&'+q:''),{credentials:'omit',signal:ctl?ctl.signal:undefined})
-  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+  /* modulo e iscrizione sala: copia statica sul sito (veloce); il resto (pagina famiglia, risposte, approvazioni) dal server */
+  var statico=!q?'/app/modulo.html':(q==='pagina=sala'?'/app/sala.html':'');
+  var to=setTimeout(function(){if(fatto)return;fatto=true;if(ctl)ctl.abort();vecchio()},statico?8000:25000);
+  var u=statico?statico+'?v=2':EXEC+'?api=html'+(q?'&'+q:'');
+  fetch(u,statico?{cache:'no-cache'}:{credentials:'omit',signal:ctl?ctl.signal:undefined})
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return statico?r.text().then(function(t){return {ok:true,html:t}}):r.json()})
   .then(function(j){
     if(fatto)return;if(!j||!j.ok||!j.html)throw new Error((j&&j.errore)||'risposta vuota');
-    fatto=true;clearTimeout(to);
-    var cfg=JSON.stringify({exec:EXEC,home:location.origin+location.pathname,params:DP}).replace(/</g,'\\u003c');
-    var tag='<script>('+ponte.toString()+')('+cfg+');<\/script>',h=String(j.html),m=h.match(/<head[^>]*>/i);
-    h=m?h.slice(0,m.index+m[0].length)+tag+h.slice(m.index+m[0].length):tag+h;
-    inApp=true;app.srcdoc=h;
+    fatto=true;clearTimeout(to);mostra(j.html);
   })
-  .catch(function(e){if(fatto)return;fatto=true;clearTimeout(to);try{console.warn('DFF: API non disponibile, uso la pagina Google',e)}catch(_){}vecchio()});
+  .catch(function(e){if(fatto)return;fatto=true;clearTimeout(to);try{console.warn('DFF: pagina non disponibile, uso la pagina Google',e)}catch(_){}vecchio()});
 }
 if(Q.get('r')||Q.get('nuova')||!lista.length||AP.toString()){carica()}
 else{var el=document.getElementById('elenco');lista.forEach(function(x){var a=document.createElement('a');a.className='req';a.href='/?r='+encodeURIComponent(x.r);a.textContent=x.titolo;var s=document.createElement('small');s.textContent='Vedi le risposte delle sale';a.appendChild(s);el.appendChild(a)});document.getElementById('scegli').style.display='block';app.style.display='none'}
 var t0=Date.now(),splash=document.getElementById('splash');
 function chiudi(){var w=Math.max(0,1600-(Date.now()-t0));setTimeout(function(){splash.classList.add('via')},w)}
-app.addEventListener('load',function(){if(inApp)chiudi()});setTimeout(chiudi,app.style.display!=='none'?16000:1800);
+app.addEventListener('load',function(){if(inApp)chiudi()});setTimeout(chiudi,app.style.display!=='none'?26000:1800);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
 var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 var box=document.getElementById('inst'),ok=document.getElementById('ok'),ev=null;
