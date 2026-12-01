@@ -2,8 +2,8 @@
 <html lang="it"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DoveFacciamoFesta</title>
-<meta name="description" content="Trova una sala per la tua festa nei patronati vicino a te. Gratis.">
+<title>Sala per feste e compleanni nei patronati del Veneto | DoveFacciamoFesta</title>
+<meta name="description" content="Cerchi una sala per compleanno, battesimo o comunione in Veneto? Compili un modulo e scriviamo noi ai patronati e alle sale parrocchiali vicine. Gratis, senza registrazione.">
 <meta name="theme-color" content="#FFFBF4">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon-192.png">
@@ -12,9 +12,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Festa">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta property="og:title" content="DoveFacciamoFesta">
-<meta property="og:description" content="Trova una sala per la tua festa nei patronati vicino a te. Gratis.">
-<meta property="og:image" content="/icon-512.png">
+<meta property="og:title" content="Sala per feste e compleanni nei patronati del Veneto | DoveFacciamoFesta">
+<meta property="og:description" content="Cerchi una sala per compleanno, battesimo o comunione in Veneto? Compili un modulo e scriviamo noi ai patronati e alle sale parrocchiali vicine. Gratis, senza registrazione.">
+<meta property="og:image" content="https://dovefacciamofesta.github.io/icon-512.png">
+<link rel="canonical" href="https://dovefacciamofesta.github.io/">
+<meta property="og:url" content="https://dovefacciamofesta.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "DoveFacciamoFesta", "url": "https://dovefacciamofesta.github.io/", "inLanguage": "it-IT"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "DoveFacciamoFesta", "serviceType": "Ricerca di sale per feste nei patronati e nelle sale parrocchiali", "description": "Cerchi una sala per compleanno, battesimo o comunione in Veneto? Compili un modulo e scriviamo noi ai patronati e alle sale parrocchiali vicine. Gratis, senza registrazione.", "url": "https://dovefacciamofesta.github.io/", "provider": {"@type": "Organization", "name": "DoveFacciamoFesta", "url": "https://dovefacciamofesta.github.io/", "logo": "https://dovefacciamofesta.github.io/icon-512.png"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Provincia di Padova"}, {"@type": "AdministrativeArea", "name": "Provincia di Venezia"}, {"@type": "AdministrativeArea", "name": "Provincia di Verona"}, {"@type": "AdministrativeArea", "name": "Provincia di Vicenza"}, {"@type": "AdministrativeArea", "name": "Provincia di Treviso"}, {"@type": "AdministrativeArea", "name": "Provincia di Belluno"}, {"@type": "AdministrativeArea", "name": "Provincia di Rovigo"}], "audience": {"@type": "Audience", "audienceType": "Famiglie"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto costa DoveFacciamoFesta?", "acceptedAnswer": {"@type": "Answer", "text": "Niente: il servizio è gratuito per le famiglie e non serve registrarsi."}}, {"@type": "Question", "name": "E quanto costa la sala del patronato?", "acceptedAnswer": {"@type": "Answer", "text": "Di solito la sala chiede un contributo o un'offerta: decide la parrocchia. Lo concordi direttamente con il patronato che scegli."}}, {"@type": "Question", "name": "Per quali feste?", "acceptedAnswer": {"@type": "Answer", "text": "Feste di famiglia: compleanni dei bambini, battesimi, comunioni, cresime, feste di classe, lauree. Non feste serali tra adulti."}}, {"@type": "Question", "name": "Dove funziona?", "acceptedAnswer": {"@type": "Answer", "text": "In Veneto: conosciamo 2070 patronati e sale parrocchiali in 558 comuni delle province di Padova, Venezia, Verona, Vicenza, Treviso, Belluno e Rovigo."}}, {"@type": "Question", "name": "Quando arrivano le risposte?", "acceptedAnswer": {"@type": "Answer", "text": "Man mano che le sale rispondono: le vedi nella pagina della tua richiesta e dopo qualche giorno ricevi un riepilogo via email con le sale libere."}}]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;height:100%;background:#FFFBF4;overflow:hidden;font-family:Nunito,system-ui,sans-serif}
@@ -22,8 +27,8 @@ html,body{margin:0;height:100%;background:#FFFBF4;overflow:hidden;font-family:Nu
 #splash{position:fixed;inset:0;background:#FFFBF4;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;transition:opacity .5s}
 #splash.via{opacity:0;pointer-events:none}
 #splash .ico{width:min(62vw,340px);height:min(62vw,340px);border-radius:22%;box-shadow:0 18px 50px rgba(242,97,63,.25);animation:su .9s ease-out}
-#splash h1{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(26px,7vw,40px);color:#2A2233;margin:26px 0 4px}
-#splash h1 span{color:#F2613F}
+#splash .nm{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(26px,7vw,40px);color:#2A2233;margin:26px 0 4px}
+#splash .nm span{color:#F2613F}
 #splash p{color:#7A6E86;margin:0;font-size:16px}
 @keyframes su{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
 #inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:#2A2233;color:#fff;border-radius:18px;padding:14px 14px 14px 16px;display:none;align-items:center;gap:12px;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -43,9 +48,48 @@ html,body{margin:0;height:100%;background:#FFFBF4;overflow:hidden;font-family:Nu
 #scegli .logo{display:flex;align-items:center;gap:10px;font-family:Fredoka,sans-serif;font-size:22px;color:#2A2233;font-weight:700}
 #scegli .logo img{width:44px;height:44px;border-radius:11px}
 #scegli .logo span{color:#F2613F}
+
+#info-btn{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:9;border:0;background:rgba(255,255,255,.94);color:#2A2233;font:700 13px Nunito,sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(42,34,51,.16);cursor:pointer}
+#info{position:fixed;inset:0;z-index:30;background:#FFFBF4;overflow:auto;-webkit-overflow-scrolling:touch;display:none;color:#2A2233;font:400 16px/1.6 Nunito,system-ui,sans-serif}
+#info.on,#info:target{display:block}
+#info .in{max-width:720px;margin:0 auto;padding:22px 18px 40px}
+#info .chiudi{position:sticky;top:0;float:right;border:0;background:#2A2233;color:#fff;border-radius:999px;font:700 14px Nunito,sans-serif;padding:8px 14px;cursor:pointer;text-decoration:none}
+#info h1{font:700 clamp(26px,6.5vw,38px)/1.15 Fredoka,sans-serif;margin:8px 0 10px}
+#info h1 em{font-style:normal;color:#F2613F}
+#info h2{font:700 22px/1.2 Fredoka,sans-serif;margin:28px 0 8px}
+#info h3{font:700 17px Fredoka,sans-serif;margin:0 0 2px}
+#info ol{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+#info ol li{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 4px 0 #EDE3D3}
+#info ol p,#info dd{margin:0;color:#4A4054}
+#info ul.tp{padding-left:20px;margin:0}
+#info dl{margin:0}#info dt{font-weight:800;margin-top:12px}
+#info .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+#info .chips a{display:inline-block;background:#fff;border-radius:999px;padding:8px 14px;color:#2A2233;font-weight:700;text-decoration:none;box-shadow:0 3px 0 #EDE3D3}
+#info .vai{display:block;text-align:center;background:#F2613F;color:#fff;border-radius:18px;padding:16px;margin:24px 0 0;font:700 20px Fredoka,sans-serif;text-decoration:none;box-shadow:0 5px 0 #C9431F}
 </style></head><body>
-<div id="splash"><img class="ico" src="/icon-512.png" alt=""><h1>DoveFacciamo<span>Festa</span></h1><p>Trova la sala per la tua festa</p></div>
+<noscript><p style="position:relative;z-index:40;margin:0;padding:16px;background:#FFFBF4">Per usare il modulo attiva JavaScript. Intanto puoi leggere <a href="#info">come funziona</a> e <a href="/sale-feste/">le sale per feste nei comuni del Veneto</a>.</p></noscript>
+
+<div id="splash"><img class="ico" src="/icon-512.png" alt=""><div class="nm">DoveFacciamo<span>Festa</span></div><p>Trova la sala per la tua festa</p></div>
 <div id="scegli"><div class="box"><div class="logo"><img src="/icon-192.png" alt="">DoveFacciamo<span>Festa</span></div><h2>Le tue richieste</h2><p>Tocca una richiesta per vedere quali sale hanno risposto.</p><div id="elenco"></div><a class="nuova" href="/?nuova=1">+ Nuova richiesta</a></div></div>
+<button id="info-btn" type="button" aria-controls="info" aria-expanded="false">Come funziona</button>
+<main id="info" aria-label="Come funziona DoveFacciamoFesta"><div class="in">
+<a class="chiudi" href="/" id="info-x">Chiudi</a>
+<h1>Sala per feste e compleanni nei <em>patronati del Veneto</em></h1>
+<p>Cerchi una sala per il compleanno dei bambini, un battesimo, una comunione o la festa di classe? Con DoveFacciamoFesta compili <b>un solo modulo</b> e scriviamo noi ai patronati e alle sale parrocchiali vicino a te. Ti arrivano le risposte di chi è libero nelle tue date. <b>Gratis, senza registrazione.</b></p>
+<h2>Come funziona</h2>
+<ol><li><h3>1. Dici dove, quando e quante persone</h3><p>Tipo di festa, una o più date possibili, numero di invitati e paese di partenza.</p></li>
+<li><h3>2. Chiediamo noi ai patronati</h3><p>La richiesta va alle sale parrocchiali entro i minuti di strada che scegli.</p></li>
+<li><h3>3. Ricevi le risposte e scegli</h3><p>Vedi chi è libero, dopo qualche giorno ricevi un riepilogo via email e ti accordi direttamente con la parrocchia.</p></li></ol>
+<h2>Per quali feste</h2>
+<ul class="tp"><li><b>Compleanni dei bambini</b>: la festa con i compagni di classe o di squadra, con lo spazio per giocare e correre</li><li><b>Battesimi</b>: il pranzo o il rinfresco dopo la celebrazione, spesso a due passi dalla chiesa</li><li><b>Prime comunioni e cresime</b>: il pranzo in famiglia con nonni, padrini e cugini</li><li><b>Feste di classe e di fine anno</b>: merenda e giochi per tutta la classe, genitori compresi</li><li><b>Lauree e traguardi di famiglia</b>: un rinfresco con parenti e amici, di giorno</li></ul>
+<p>Le sale dei patronati sono pensate per le feste di famiglia: non per feste serali tra adulti.</p>
+<h2>Dove</h2>
+<p>Conosciamo <b>2070 patronati e sale parrocchiali</b> in <b>558 comuni</b> del Veneto. Scegli la tua provincia:</p>
+<ul class="chips"><li><a href="/sale-feste/provincia-di-padova/">Provincia di Padova</a></li><li><a href="/sale-feste/provincia-di-venezia/">Provincia di Venezia</a></li><li><a href="/sale-feste/provincia-di-verona/">Provincia di Verona</a></li><li><a href="/sale-feste/provincia-di-vicenza/">Provincia di Vicenza</a></li><li><a href="/sale-feste/provincia-di-treviso/">Provincia di Treviso</a></li><li><a href="/sale-feste/provincia-di-belluno/">Provincia di Belluno</a></li><li><a href="/sale-feste/provincia-di-rovigo/">Provincia di Rovigo</a></li><li><a href="/sale-feste/">Tutti i comuni</a></li></ul>
+<h2>Domande frequenti</h2>
+<dl><dt>Quanto costa DoveFacciamoFesta?</dt><dd>Niente: il servizio è gratuito per le famiglie e non serve registrarsi.</dd><dt>E quanto costa la sala del patronato?</dt><dd>Di solito la sala chiede un contributo o un&#x27;offerta: decide la parrocchia. Lo concordi direttamente con il patronato che scegli.</dd><dt>Per quali feste?</dt><dd>Feste di famiglia: compleanni dei bambini, battesimi, comunioni, cresime, feste di classe, lauree. Non feste serali tra adulti.</dd><dt>Dove funziona?</dt><dd>In Veneto: conosciamo 2070 patronati e sale parrocchiali in 558 comuni delle province di Padova, Venezia, Verona, Vicenza, Treviso, Belluno e Rovigo.</dd><dt>Quando arrivano le risposte?</dt><dd>Man mano che le sale rispondono: le vedi nella pagina della tua richiesta e dopo qualche giorno ricevi un riepilogo via email con le sale libere.</dd></dl>
+<a class="vai" href="/?nuova=1" id="info-vai">Chiedi una sala gratis</a>
+</div></main>
 <iframe id="app" title="DoveFacciamoFesta" allow="geolocation; clipboard-write"></iframe>
 <div id="inst"><img src="/icon-192.png" alt=""><div class="t" id="txt"><b>Installa l'app</b><br>Ritrovi le tue richieste con un tocco.</div><button id="ok">Installa</button><button id="no" aria-label="Chiudi">✕</button></div>
 <script>
@@ -72,6 +116,15 @@ addEventListener('appinstalled',function(){box.style.display='none'});
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
 if(!ios&&!standalone&&!nascosto())setTimeout(function(){if(ev)return;var inapp=/; wv\)|FBAN|FBAV|Instagram|GSA\//i.test(navigator.userAgent);document.getElementById('txt').innerHTML=inapp?'<b>Installa l\'app</b><br>Tocca <b>&#8942;</b> in alto e scegli <b>Apri in Chrome</b>, poi <b>Installa</b>':'<b>Installa l\'app</b><br>Tocca <b>&#8942;</b> in alto a destra e poi <b>Installa app</b> (o <b>Aggiungi a schermata Home</b>)';ok.style.display='none';box.style.display='flex'},4500);
 if(ios&&!standalone&&!nascosto()){document.getElementById('txt').innerHTML='<b>Installa l\'app</b><br>Tocca <b>Condividi</b> <svg width="14" height="16" viewBox="0 0 14 16" style="vertical-align:-2px"><path d="M7 1v9M3.5 4.5 7 1l3.5 3.5M2 7v8h10V7" stroke="#fff" stroke-width="1.6" fill="none"/></svg> e poi <b>Aggiungi a Home</b>';ok.style.display='none';setTimeout(function(){box.style.display='flex'},3000)}
+</script>
+<script>
+(function(){var i=document.getElementById('info'),b=document.getElementById('info-btn');
+function apri(){i.classList.add('on');b.setAttribute('aria-expanded','true');i.scrollTop=0}
+function chiudiInfo(ev){if(ev)ev.preventDefault();i.classList.remove('on');b.setAttribute('aria-expanded','false');if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+b.onclick=apri;document.getElementById('info-x').onclick=chiudiInfo;
+document.getElementById('info-vai').onclick=function(ev){if(app.src&&app.style.display!=='none'){chiudiInfo(ev)}};
+addEventListener('keydown',function(ev){if(ev.key==='Escape')chiudiInfo()});
+if(location.hash==='#come-funziona'||location.hash==='#info')apri();})();
 </script>
 <script>window.goatcounter={path:function(){var q=new URLSearchParams(location.search);return q.get('r')?'/pagina-famiglia':(q.get('nuova')?'/nuova-richiesta':'/')}}</script>
 <script data-goatcounter="https://dovefacciamofesta.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
