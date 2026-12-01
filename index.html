@@ -151,7 +151,8 @@ function carica(){
   inApp=false;var fatto=false,ctl=window.AbortController?new AbortController():null;
   var q=AP.toString();
   /* modulo e iscrizione sala: copia statica sul sito (veloce); il resto (pagina famiglia, risposte, approvazioni) dal server */
-  var statico=!q?'/app/modulo.html':(q==='pagina=sala'?'/app/sala.html':'');
+  var srv=AP.get('r')||AP.get('ok')||AP.get('msg')||(AP.get('t')&&AP.get('a'));
+  var statico=srv?'':(AP.get('pagina')==='sala'?'/app/sala.html':'/app/modulo.html');
   var to=setTimeout(function(){if(fatto)return;fatto=true;if(ctl)ctl.abort();vecchio()},statico?8000:25000);
   var u=statico?statico+'?v=2':EXEC+'?api=html'+(q?'&'+q:'');
   fetch(u,statico?{cache:'no-cache'}:{credentials:'omit',signal:ctl?ctl.signal:undefined})
